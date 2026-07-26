@@ -1,0 +1,28 @@
+# Stack & Signal
+
+> Stack & Signal builds affordable custom websites for small businesses nationwide — live in 10 business days, at a fixed price, built start-to-finish by one person.
+
+Stack & Signal is a solo web-design and development studio run by founder Nick Hoats, based in the Outer Banks, North Carolina, and working with clients across the United States fully remotely. The studio builds marketing sites, lead-capture landing pages, e-commerce stores, and web apps on a modern stack (Next.js, Tailwind, Vercel, Stripe). Every project is fixed-price and quoted up front — no hourly billing, no account managers, no subcontractors. You work directly with the person writing your code.
+
+## Facts
+- Founder: Nick Hoats (solo — builds every site personally)
+- Location: Outer Banks, North Carolina; serves clients nationwide, fully remote
+- Delivery: standard web builds go live in 10 business days from kickoff
+- Pricing (fixed, quoted before any work): Web Build from $1,200 · Custom Build from $2,500 · Web App / SaaS from $4,500
+- Payment: 50% deposit on kickoff, 50% on delivery
+- Post-launch: 30–60 days of direct support included
+- Intake: send a brief via the contact form; reply with a fixed scope and quote within 24 hours (no discovery call required)
+
+## Services
+- Custom website design and development (Next.js / Tailwind)
+- Redesigns of existing or outdated sites
+- E-commerce stores (Stripe checkout)
+- Web apps and SaaS (auth, databases, dashboards)
+- On-page SEO foundations and LocalBusiness schema on every build
+
+## Links
+- Home: https://www.stackandsignal.agency
+- Contact / send a brief: https://www.stackandsignal.agency/#contact
+- Selected work: https://www.stackandsignal.agency/#work
+- Pricing: https://www.stackandsignal.agency/#pricing
+- Contact email: nick@stackandsignal.agency

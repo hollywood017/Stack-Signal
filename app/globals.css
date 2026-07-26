@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #060d1a;
+  --navy: #0a1628;
+  --signal: #0057ff;
+  --cyan: #00c2ff;
+  --burn: #ff4d00;
+  --offwhite: #f5f4ef;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  @apply bg-offwhite font-body text-navy antialiased;
+  position: relative;
+}
+
+/* ── Fine noise grain — felt, not seen ─────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main,
+header,
+footer,
+nav {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Display type ──────────────────────────────────────────── */
+.font-display {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* ── Signal-arc texture: radiating broadcast rings ─────────── */
+.signal-arcs {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--arc-x, 100%) var(--arc-y, 0%),
+    transparent 0 56px,
+    rgb(0 194 255 / 0.07) 56px 58px,
+    transparent 58px 112px,
+    rgb(0 194 255 / 0.055) 112px 114px,
+    transparent 114px 176px,
+    rgb(0 194 255 / 0.04) 176px 178px,
+    transparent 178px 248px,
+    rgb(0 194 255 / 0.03) 248px 250px,
+    transparent 250px
+  );
+}
+
+/* ── Transmission grid for dark bands ──────────────────────── */
+.tx-grid {
+  background-image:
+    linear-gradient(rgb(0 194 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 194 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%);
+}
+
+/* ── Depth: carved-in feel for dark bands ──────────────────── */
+.band-deep {
+  box-shadow:
+    inset 0 1px 0 rgb(245 244 239 / 0.06),
+    inset 0 0 80px rgb(6 13 26 / 0.45);
+}
+
+/* ── Depth: pressed-in strip between sections ──────────────── */
+.band-inset {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -1px 0 rgb(10 22 40 / 0.05);
+}
+
+/* ── Scrollbar — Signal Proof branded ──────────────────────────
+   Void channel + signal-to-cyan thumb: the brand's electric
+   thread running down the page edge. */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+  border-left: 1px solid rgb(0 194 255 / 0.12);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--signal) 0%, var(--cyan) 100%);
+  border-radius: 6px;
+  border: 3px solid var(--void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgb(0 194 255 / 0.6);
+}
+::-webkit-scrollbar-corner {
+  background: var(--void);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #0057ff #060d1a;
+  }
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: var(--cyan);
+  color: var(--void);
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
